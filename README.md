@@ -16,7 +16,6 @@ on-device with a quantized model, so it works without internet.
 ## Tech Stack
 - Kotlin, Jetpack Compose
 - TensorFlow Lite (quantized model)
-- [add: CameraX, Room, etc. if you used them]
 
 ## Model Training
 Trained in [`model-training/FinalModel1.ipynb`](model-training/FinalModel1.ipynb)
