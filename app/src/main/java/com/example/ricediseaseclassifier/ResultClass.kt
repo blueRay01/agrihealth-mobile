@@ -53,7 +53,6 @@ fun ResultScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Display the image
             bitmap?.let {
                 Image(
                     bitmap = it.asImageBitmap(),
@@ -67,7 +66,6 @@ fun ResultScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Display result
             if (result != null) {
                 Text(
                     text = if (result.isUnknown) "Unknown Plant"

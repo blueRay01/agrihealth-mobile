@@ -55,7 +55,6 @@ class MainActivity : ComponentActivity() {
 
                 val savedImages = remember { mutableStateListOf<UserImage>() }
 
-                // --- Load persisted predictions + images from folder ---
                 LaunchedEffect(Unit) {
                     savedImages.clear()
                     val predictions = loadPredictions(context)
@@ -73,7 +72,6 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
-                // --- Camera launcher ---
                 val cameraLauncher = rememberLauncherForActivityResult(
                     contract = ActivityResultContracts.TakePicturePreview()
                 ) { bitmap ->
@@ -85,8 +83,6 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
-
-                // --- Gallery launcher ---
                 val galleryLauncher = rememberLauncherForActivityResult(
                     contract = ActivityResultContracts.GetContent()
                 ) { uri ->
@@ -101,7 +97,6 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
-                // --- Permission handling ---
                 val cameraPermission = Manifest.permission.CAMERA
                 val galleryPermission =
                     if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES
@@ -117,7 +112,6 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
-                // --- Navigation ---
                 Crossfade(
                     targetState = when {
                         showSplash -> "splash"
@@ -142,13 +136,13 @@ class MainActivity : ComponentActivity() {
                             recentImages = savedImages,
                             onUploadRequest = { galleryLauncher.launch("image/*") },
                             onPreviewClick = { image ->
-                                selectedImage = image  // <-- fixed
+                                selectedImage = image
                                 currentScreen = "preview"
                             }
                         )
 
                         "preview" -> PreviewScreen(
-                            image = selectedImage,  // <-- fixed
+                            image = selectedImage,
                             onBack = { currentScreen = "home" }
                         )
 
@@ -160,19 +154,16 @@ class MainActivity : ComponentActivity() {
                             )
 
                         "camera" -> {
-                            // Launch permission once when entering this screen
                             LaunchedEffect(Unit) {
                                 val granted = arrayOf(cameraPermission)
                                 permissionLauncher.launch(granted)
                             }
 
-                            // Show placeholder while camera opens
                             androidx.compose.material3.Text(
                                 "Opening camera...",
                                 modifier = Modifier.padding(16.dp)
                             )
 
-                            // Handle system back while in camera screen
                             BackHandler {
                                 currentScreen = "home"
                             }
@@ -191,9 +182,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    // -----------------------------
-    // Unified logic for new images
-    // -----------------------------
     private fun handleNewImage(
         context: Context,
         bitmap: Bitmap,
@@ -219,9 +207,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    // -----------------------------
-    // Save prediction
-    // -----------------------------
     private fun savePrediction(context: Context, fileName: String, prediction: PredictionResult?) {
         if (prediction == null) return
 
@@ -245,9 +230,6 @@ class MainActivity : ComponentActivity() {
         return FileReader(file).use { gson.fromJson(it, type) ?: emptyMap() }
     }
 
-    // -----------------------------
-    // Save bitmap to Pictures/RiceDiseaseApp
-    // -----------------------------
     private fun saveBitmapToGallery(context: Context, bitmap: Bitmap): Pair<Uri?, String?> {
         val filename = "IMG_${System.currentTimeMillis()}.png"
         var uri: Uri? = null
@@ -274,9 +256,6 @@ class MainActivity : ComponentActivity() {
         return uri to filename
     }
 
-    // -----------------------------
-    // Load all saved images
-    // -----------------------------
     private fun loadAllGalleryImages(
         context: Context,
         folder: String = "RiceDiseaseApp"

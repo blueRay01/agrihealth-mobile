@@ -9,9 +9,9 @@ import java.nio.ByteOrder
 class ImageClassifier(private val context: Context) {
 
     private var interpreter: Interpreter? = null
-    private val inputSize = 224 // must match your TFLite model input
+    private val inputSize = 224
     private val labels = listOf(
-        "Unknown",                 // <-- added new class
+        "Unknown",
         "bacterial_leaf_blight",
         "healthy_rice_plant",
         "narrow_brown_spot",
@@ -39,7 +39,7 @@ class ImageClassifier(private val context: Context) {
 
     fun classify(bitmap: Bitmap): PredictionResult {
         val inputBuffer = preprocessImage(bitmap)
-        val outputBuffer = Array(1) { FloatArray(labels.size) } // matches new class count
+        val outputBuffer = Array(1) { FloatArray(labels.size) }
 
         interpreter?.run(inputBuffer, outputBuffer)
 
@@ -56,7 +56,6 @@ class ImageClassifier(private val context: Context) {
 
         val confidence = predictions[maxIndex] * 100f
 
-        // If model is very unsure (<20%), treat as unknown
         return PredictionResult(
             label = labels[maxIndex],
             confidence = confidence,

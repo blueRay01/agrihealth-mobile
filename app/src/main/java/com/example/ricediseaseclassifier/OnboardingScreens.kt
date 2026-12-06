@@ -13,10 +13,10 @@ fun OnboardingScreens(onFinish: () -> Unit) {
                 onNext = { currentPage = 2 }
             )
             2 -> GettingStartedScreen2(
-                onNext = { currentPage = 3 } // move to screen 3
+                onNext = { currentPage = 3 }
             )
             3 -> GettingStartedScreen3(
-                onNext = onFinish // last screen finishes onboarding
+                onNext = onFinish
             )
         }
     }

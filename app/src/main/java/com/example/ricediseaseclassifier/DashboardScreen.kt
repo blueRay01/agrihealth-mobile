@@ -36,7 +36,6 @@ fun DashboardScreen(
     onNavigate: (String) -> Unit,
     recentImages: SnapshotStateList<UserImage>,
     onUploadRequest: () -> Unit,
-//    selectedImage: MutableState<UserImage?>,
     onPreviewClick: (UserImage) -> Unit
 ) {
     val context = LocalContext.current
@@ -54,7 +53,6 @@ fun DashboardScreen(
                 .padding(start = 35.dp, end = 35.dp, top = 25.dp, bottom = navHeight)
                 .align(Alignment.TopStart)
         ) {
-            // Logo & App Name
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
@@ -82,7 +80,6 @@ fun DashboardScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Welcome banner
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -131,7 +128,6 @@ fun DashboardScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Upload button
             Box(
                 modifier = Modifier.fillMaxWidth(),
                 contentAlignment = Alignment.Center
@@ -146,7 +142,6 @@ fun DashboardScreen(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Images (Grid/List Toggle)
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -177,7 +172,6 @@ fun DashboardScreen(
 
             Spacer(modifier = Modifier.height(6.dp))
 
-            // Images grid/list
             if (recentImages.isNotEmpty()) {
                 if (gridMode) {
                     LazyVerticalGrid(
@@ -251,7 +245,6 @@ fun DashboardScreen(
             }
         }
 
-        // Navigation Panel
         Box(
             modifier = Modifier
                 .fillMaxWidth()

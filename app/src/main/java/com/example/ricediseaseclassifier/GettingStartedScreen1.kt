@@ -55,14 +55,12 @@ fun GettingStartedScreen1(onNext: () -> Unit = {}) {
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    // App Logo
                     Image(
                         painter = painterResource(id = R.drawable.agrihealth_logo_splashscreen),
                         contentDescription = "App Logo",
                         modifier = Modifier.size(140.dp)
                     )
 
-                    // Title
                     Text(
                         text = "Welcome to AgriHealth Mobile!",
                         color = Color(0xFF2C3E2E),
@@ -72,7 +70,6 @@ fun GettingStartedScreen1(onNext: () -> Unit = {}) {
                         textAlign = TextAlign.Center
                     )
 
-                    // Description
                     Text(
                         text = "AgriHealth Mobile helps Filipino farmers quickly detect rice leaf diseases using smart image analysis. With just a photo, the app provides instant, offline results to support healthier crops and better harvests.",
                         color = Color.Black,
@@ -85,13 +82,11 @@ fun GettingStartedScreen1(onNext: () -> Unit = {}) {
 
             Spacer(modifier = Modifier.height(40.dp))
 
-            // Progress indicator (1 of 3)
             Row(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                // First (active)
                 Box(
                     modifier = Modifier
                         .size(width = 24.dp, height = 8.dp)
@@ -101,7 +96,6 @@ fun GettingStartedScreen1(onNext: () -> Unit = {}) {
 
                 Spacer(modifier = Modifier.width(8.dp))
 
-                // Second (inactive)
                 Box(
                     modifier = Modifier
                         .size(8.dp)
@@ -111,7 +105,6 @@ fun GettingStartedScreen1(onNext: () -> Unit = {}) {
 
                 Spacer(modifier = Modifier.width(8.dp))
 
-                // Third (inactive)
                 Box(
                     modifier = Modifier
                         .size(8.dp)

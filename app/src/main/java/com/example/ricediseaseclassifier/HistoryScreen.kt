@@ -50,7 +50,6 @@ fun HistoryScreen(
 ) {
     var sortOrder by remember { mutableStateOf("Recent") }
 
-    // Sort images
     val sortedImages = remember(userImages, sortOrder) {
         when (sortOrder) {
             "Recent" -> userImages.toList()
@@ -69,7 +68,6 @@ fun HistoryScreen(
                 .fillMaxSize()
                 .padding(start = 35.dp, end = 35.dp, top = 25.dp, bottom = 100.dp)
         ) {
-            // Logo & App Name
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
@@ -97,7 +95,6 @@ fun HistoryScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Sort dropdown
             var expanded by remember { mutableStateOf(false) }
             Box(
                 modifier = Modifier
@@ -140,7 +137,6 @@ fun HistoryScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Images list
             if (sortedImages.isNotEmpty()) {
                 LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -201,7 +197,6 @@ fun HistoryScreen(
             }
         }
 
-        // Navigation Panel
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -226,7 +221,6 @@ fun HistoryScreen(
                         .clip(RoundedCornerShape(16.dp))
                         .background(Color.White)
                 ) {
-                    // Home
                     BottomNavItem(
                         iconResActive = R.drawable.icon_home_active,
                         iconResInactive = R.drawable.icon_home,
@@ -239,7 +233,6 @@ fun HistoryScreen(
 
                     Spacer(modifier = Modifier.width(64.dp))
 
-                    // History
                     BottomNavItem(
                         iconResActive = R.drawable.icon_history_active,
                         iconResInactive = R.drawable.icon_history,
@@ -251,7 +244,6 @@ fun HistoryScreen(
                     ) { onNavigate("history") }
                 }
 
-                // Camera
                 Image(
                     painter = painterResource(id = R.drawable.icon_camera),
                     contentDescription = "Camera",
@@ -265,46 +257,3 @@ fun HistoryScreen(
         }
     }
 }
-//
-//@Composable
-//private fun BottomNavItem(
-//    iconResActive: Int,
-//    iconResInactive: Int,
-//    label: String,
-//    isSelected: Boolean = false,
-//    isCentral: Boolean = false,
-//    useMaterialIcon: Boolean = false,
-//    modifier: Modifier = Modifier,
-//    onClick: () -> Unit
-//) {
-//    val iconRes = if (isSelected) iconResActive else iconResInactive
-//
-//    Column(
-//        horizontalAlignment = Alignment.CenterHorizontally,
-//        verticalArrangement = Arrangement.Center,
-//        modifier = modifier.clickable { onClick() }
-//    ) {
-//        if (useMaterialIcon) {
-//            Icon(
-//                imageVector = Icons.Default.Settings,
-//                contentDescription = label,
-//                modifier = Modifier.size(if (isCentral) 50.dp else 32.dp)
-//            )
-//        } else {
-//            Image(
-//                painter = painterResource(id = iconRes),
-//                contentDescription = label,
-//                modifier = Modifier.size(if (isCentral) 50.dp else 32.dp)
-//            )
-//        }
-//
-//        if (!isCentral) {
-//            Text(
-//                text = label,
-//                fontSize = 12.sp,
-//                fontWeight = FontWeight.Medium,
-//                textAlign = TextAlign.Center
-//            )
-//        }
-//    }
-//}

@@ -54,7 +54,6 @@ fun SplashScreen(
             modifier = Modifier
                 .fillMaxWidth()
         ) {
-            //App Logo
             Image(
                 painter = painterResource(id = R.drawable.agrihealth_logo_splashscreen),
                 contentDescription = "App Logo",
@@ -65,7 +64,6 @@ fun SplashScreen(
 
             AnimatedVisibility(visible = startAnimation) {
                 Box {
-                    //Shadow
                     Text(
                         text = "AGRIHEALTH\nMOBILE",
                         style = MaterialTheme.typography.headlineMedium.copy(
@@ -80,7 +78,6 @@ fun SplashScreen(
                             .graphicsLayer(alpha = textAlpha)
                     )
 
-                    //App Name
                     Text(
                         text = "AGRIHEALTH\nMOBILE",
                         style = MaterialTheme.typography.headlineMedium.copy(

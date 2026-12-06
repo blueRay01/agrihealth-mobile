@@ -28,7 +28,6 @@ fun GettingStartedScreen3(onNext: () -> Unit = {}) {
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-        // Background image
         Image(
             painter = painterResource(id = R.drawable.splash_screen_v2),
             contentDescription = "Background",

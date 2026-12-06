@@ -28,7 +28,6 @@ fun GettingStartedScreen2(onNext: () -> Unit = {}) {
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-        // Background image
         Image(
             painter = painterResource(id = R.drawable.splash_screen_v2),
             contentDescription = "Background",
@@ -66,7 +65,6 @@ fun GettingStartedScreen2(onNext: () -> Unit = {}) {
 
                     Spacer(modifier = Modifier.height(20.dp))
 
-                    // Description
                     Text(
                         text = "Take or upload a clear photo of your rice leaf, and let the app analyze it instantly for disease detection.",
                         color = Color.Black,
@@ -77,15 +75,13 @@ fun GettingStartedScreen2(onNext: () -> Unit = {}) {
                 }
             }
 
-            Spacer(modifier = Modifier.height(40.dp)) // ✅ same gap as screen 1
+            Spacer(modifier = Modifier.height(40.dp))
 
-            // Progress indicator (2 of 3)
             Row(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                // First (inactive)
                 Box(
                     modifier = Modifier
                         .size(8.dp)
@@ -95,7 +91,6 @@ fun GettingStartedScreen2(onNext: () -> Unit = {}) {
 
                 Spacer(modifier = Modifier.width(8.dp))
 
-                // Second (active)
                 Box(
                     modifier = Modifier
                         .size(width = 24.dp, height = 8.dp)
@@ -105,7 +100,6 @@ fun GettingStartedScreen2(onNext: () -> Unit = {}) {
 
                 Spacer(modifier = Modifier.width(8.dp))
 
-                // Third (inactive)
                 Box(
                     modifier = Modifier
                         .size(8.dp)
@@ -114,7 +108,7 @@ fun GettingStartedScreen2(onNext: () -> Unit = {}) {
                 )
             }
 
-            Spacer(modifier = Modifier.height(50.dp)) // ✅ same spacing before button
+            Spacer(modifier = Modifier.height(50.dp))
 
             Box(
                 contentAlignment = Alignment.Center,

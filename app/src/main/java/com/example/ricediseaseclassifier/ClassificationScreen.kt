@@ -33,7 +33,6 @@ fun ClassificationScreen() {
         Manifest.permission.READ_EXTERNAL_STORAGE
     }
 
-    // Camera launcher
     val cameraLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicturePreview()
     ) { bitmap ->
@@ -43,7 +42,6 @@ fun ClassificationScreen() {
         }
     }
 
-    // Gallery launcher
     val galleryLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri ->
@@ -54,7 +52,6 @@ fun ClassificationScreen() {
         }
     }
 
-    // Unified permission launcher
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
